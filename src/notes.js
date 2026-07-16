@@ -24,7 +24,7 @@ export const findByID = async (id) => {
 export const findByNote = async (context) => {
   const db = await getDb();
   return db.notes.filter((note) =>
-    note.content.toLowerCase().incluades(context.toLowerCase()),
+    note.content.toLowerCase().includes(context.toLowerCase()),
   );
 };
 
