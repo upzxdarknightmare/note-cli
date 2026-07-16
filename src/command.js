@@ -2,6 +2,7 @@
 import yargs from "yargs";
 import { hideBin } from "yargs/helpers";
 import * as note from "./notes.js";
+import { startServer } from "../server.js";
 yargs(hideBin(process.argv))
   .command(
     `add <text>`,
@@ -47,6 +48,14 @@ yargs(hideBin(process.argv))
       console.log(
         removed ? `deleted id ${removed}` : `not found id ${argv.id}`,
       );
+    },
+  )
+  .command(
+    `start`,
+    `start web server to view notes`,
+    () => {},
+    () => {
+      startServer();
     },
   )
   .demandCommand()
